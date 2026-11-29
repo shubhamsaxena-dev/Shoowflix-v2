@@ -16,8 +16,8 @@
     "db:otp-index": "node --env-file=.env.local scripts/create-otp-ttl-index.mjs"
   },
   "dependencies": {
+    "@next/third-parties": "^16.4.3",
     "@prisma/client": "6.19.3",
-    "@vercel/analytics": "^1.5.0",
     "bcryptjs": "^3.0.3",
     "lucide-react": "^1.66.0",
     "next": "16.4.3",
