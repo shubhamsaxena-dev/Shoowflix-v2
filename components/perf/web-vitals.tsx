@@ -1,25 +1,27 @@
 "use client";
 
-import { sendGAEvent } from "@next/third-parties/google";
+import { sendGTMEvent } from "@next/third-parties/google";
 import { useReportWebVitals } from "next/web-vitals";
 
 type Metric = Parameters<Parameters<typeof useReportWebVitals>[0]>[0];
 
 /**
- * Sends Core Web Vitals to GA4 as events (Google's recommended shape), so they cost no
- * Vercel requests. In GA4, register `metric_rating` and `metric_value` as custom
- * dimensions/metrics to chart them; `value` is the metric in ms (CLS × 1000).
+ * Pushes Core Web Vitals into the GTM dataLayer as a `web_vitals` event, so they cost no
+ * Vercel requests. In GTM, forward them to GA4 with a GA4 Event tag fired on the custom
+ * event `web_vitals` (event name {{metric_name}}, parameters from the dataLayer variables
+ * below). `value` is the metric in ms (CLS × 1000).
  */
 function report(metric: Metric) {
   if (process.env.NODE_ENV !== "production") return;
-  sendGAEvent("event", metric.name, {
-    value: Math.round(metric.name === "CLS" ? metric.value * 1000 : metric.value),
+  sendGTMEvent({
+    event: "web_vitals",
+    metric_name: metric.name,
     metric_id: metric.id,
     metric_value: metric.value,
     metric_delta: metric.delta,
     metric_rating: metric.rating,
     navigation_type: metric.navigationType,
-    non_interaction: true,
+    value: Math.round(metric.name === "CLS" ? metric.value * 1000 : metric.value),
   });
 }
 

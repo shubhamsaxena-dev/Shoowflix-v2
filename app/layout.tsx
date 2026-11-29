@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Big_Shoulders } from "next/font/google";
-import { GoogleAnalytics } from "@next/third-parties/google";
+import { GoogleTagManager } from "@next/third-parties/google";
 import { Providers } from "./providers";
 import { SiteHeader } from "@/components/shell/site-header";
 import { SiteFooter } from "@/components/shell/site-footer";
@@ -11,7 +11,7 @@ import { PlayerWarmup } from "@/components/perf/player-warmup";
 import { SITE_NAME, SITE_URL } from "@/lib/movie-utils";
 import "@/styles/globals.css";
 
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
+const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 
 const archivo = Archivo({
   subsets: ["latin"],
@@ -80,9 +80,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <PlayerWarmup />
         </Providers>
         <SwRegister />
-        {GA_ID ? (
+        {GTM_ID ? (
           <>
-            <GoogleAnalytics gaId={GA_ID} />
+            <GoogleTagManager gtmId={GTM_ID} />
             <WebVitals />
           </>
         ) : null}
